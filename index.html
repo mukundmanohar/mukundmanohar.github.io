@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mukund Manohar — Audit & Governance Leader</title>
+  <meta name="description" content="Mukund Manohar — VP Audit and governance leader specialising in AI-enabled assurance, investment management, and board advisory." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:        #09111f;
+      --navy-mid:    #0f1a2e;
+      --navy-light:  #172035;
+      --navy-border: #1e2d4a;
+      --gold:        #c9a84c;
+      --gold-light:  #e2c47a;
+      --gold-dim:    rgba(201,168,76,0.18);
+      --gold-glow:   rgba(201,168,76,0.07);
+      --white:       #f4f1eb;
+      --white-dim:   rgba(244,241,235,0.68);
+      --white-faint: rgba(244,241,235,0.14);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 17px; }
+    body {
+      background: var(--navy); color: var(--white);
+      font-family: 'DM Sans', sans-serif; font-weight: 300;
+      line-height: 1.75; overflow-x: hidden;
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: .5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      padding: 1.4rem 5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(to bottom, rgba(9,17,31,.98) 0%, rgba(9,17,31,0) 100%);
+      backdrop-filter: blur(3px);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 400; letter-spacing: .12em;
+      color: var(--gold); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Mono', monospace; font-size: .7rem;
+      font-weight: 300; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--white-dim); text-decoration: none; transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 380px;
+      align-items: center; gap: 5rem;
+      padding: 10rem 5rem 6rem; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 65% at 80% 35%, rgba(201,168,76,.08) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 50% at 10% 80%, rgba(23,32,53,.9) 0%, transparent 55%),
+        linear-gradient(140deg, var(--navy) 0%, #0b1628 100%);
+    }
+    .hero-line {
+      position: absolute; top: 0; bottom: 0; left: 56%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--navy-border) 20%, var(--navy-border) 80%, transparent);
+    }
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace; font-size: .72rem; font-weight: 300;
+      letter-spacing: .3em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem;
+    }
+    .hero-eyebrow::before { content: ''; display: block; width: 2.5rem; height: 1px; background: var(--gold); }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 7vw, 7rem); font-weight: 300;
+      line-height: 1.0; letter-spacing: -.01em; color: var(--white);
+      white-space: nowrap;
+    }
+    /* Both first and last name use the italic Cormorant style */
+    h1 .name-full {
+      font-style: italic; color: var(--gold-light); display: block;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 300; font-style: italic;
+      color: var(--white-dim); margin: 2rem 0 2.8rem; max-width: 530px; line-height: 1.6;
+    }
+    .hero-cta { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+
+    /* ── PHOTO COLUMN ── */
+    .hero-photo-col {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center; gap: 2rem;
+    }
+    .photo-frame { position: relative; width: 320px; }
+    .photo-frame::before {
+      content: ''; position: absolute; inset: -10px;
+      border: 1px solid var(--gold-dim); pointer-events: none; z-index: 2;
+    }
+    .photo-frame::after {
+      content: ''; position: absolute;
+      top: 14px; left: 14px; right: -14px; bottom: -14px;
+      background: var(--gold-dim); z-index: 0;
+    }
+    .photo-frame img {
+      display: block; position: relative; z-index: 1;
+      width: 320px; aspect-ratio: 3/4;
+      object-fit: cover; object-position: top center;
+    }
+
+    .hero-stats-col { display: flex; gap: 1px; width: 100%; background: var(--navy-border); }
+    .stat { flex: 1; padding: 1.2rem .6rem; background: var(--navy); text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 300; color: var(--gold); line-height: 1;
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace; font-size: .55rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--white-dim); margin-top: .4rem;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .95rem 2.2rem; background: var(--gold); color: var(--navy);
+      font-family: 'DM Mono', monospace; font-size: .72rem; font-weight: 400;
+      letter-spacing: .2em; text-transform: uppercase; text-decoration: none;
+      transition: background .25s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .95rem 2.2rem; border: 1px solid var(--navy-border); color: var(--white-dim);
+      font-family: 'DM Mono', monospace; font-size: .72rem; font-weight: 300;
+      letter-spacing: .2em; text-transform: uppercase; text-decoration: none;
+      transition: border-color .25s, color .25s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+    .li-icon { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; padding: 8rem 5rem; }
+    .section-label {
+      font-family: 'DM Mono', monospace; font-size: .7rem;
+      letter-spacing: .3em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 3.5rem; display: flex; align-items: center; gap: 1rem;
+    }
+    .section-label::after { content: ''; display: block; flex: 1; max-width: 3rem; height: 1px; background: var(--gold); }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4vw, 3.8rem); font-weight: 300; line-height: 1.15; margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--navy-mid); border-top: 1px solid var(--navy-border); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.5fr; gap: 6rem;
+      align-items: start; max-width: 1200px; margin: 0 auto;
+    }
+    .about-left h2 span { color: var(--gold); font-style: italic; }
+    .about-body { font-size: 1.1rem; color: var(--white-dim); line-height: 1.9; }
+    .about-body p + p { margin-top: 1.5rem; }
+    .about-body strong { color: var(--white); font-weight: 500; }
+
+    /* ── EXPERTISE ── */
+    #expertise { border-top: 1px solid var(--navy-border); }
+    .expertise-inner { max-width: 1200px; margin: 0 auto; }
+    .expertise-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px; background: var(--navy-border); margin-top: 1rem;
+    }
+    .expertise-card {
+      background: var(--navy); padding: 2.8rem 2.2rem;
+      transition: background .3s; position: relative; overflow: hidden;
+    }
+    .expertise-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s ease;
+    }
+    .expertise-card:hover { background: var(--navy-light); }
+    .expertise-card:hover::before { transform: scaleX(1); }
+    .expertise-num { font-family: 'DM Mono', monospace; font-size: .65rem; letter-spacing: .2em; color: var(--gold); margin-bottom: 1.2rem; }
+    .expertise-card h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.55rem;
+      font-weight: 400; color: var(--white); margin-bottom: 1rem; line-height: 1.3;
+    }
+    .expertise-card p { font-size: 1rem; color: var(--white-dim); line-height: 1.8; }
+
+    /* ── CAREER ── */
+    #career { background: var(--navy-mid); border-top: 1px solid var(--navy-border); }
+    .career-inner { max-width: 1200px; margin: 0 auto; }
+    .timeline { position: relative; padding-left: 2rem; margin-top: 1rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px;
+      background: linear-gradient(to bottom, var(--gold), var(--navy-border) 85%, transparent);
+    }
+    .timeline-item {
+      position: relative; padding: 0 0 4rem 3.5rem;
+      opacity: 0; transform: translateY(22px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .timeline-item.visible { opacity: 1; transform: translateY(0); }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -5px; top: 7px;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--gold); border: 2px solid var(--navy-mid);
+    }
+    .timeline-period {
+      font-family: 'DM Mono', monospace; font-size: .68rem;
+      letter-spacing: .2em; color: var(--gold); margin-bottom: .9rem;
+    }
+    .timeline-header { display: flex; align-items: center; gap: 1.6rem; margin-bottom: .7rem; }
+
+    /* Logo boxes — dark bg so white logos show perfectly */
+    .company-logo-box {
+      flex-shrink: 0; width: 80px; height: 52px;
+      background: #000;
+      display: flex; align-items: center; justify-content: center;
+      padding: 7px 8px;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .company-logo-box img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
+
+    .timeline-role {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.65rem;
+      font-weight: 400; color: var(--white); line-height: 1.2;
+    }
+    /* Company name + location in gold, larger */
+    .timeline-org {
+      font-size: 1.05rem; font-weight: 500;
+      color: var(--gold); margin-top: .3rem; letter-spacing: .02em;
+    }
+    .timeline-desc { font-size: 1rem; color: var(--white-dim); line-height: 1.85; max-width: 740px; margin-top: .9rem; }
+
+    /* ── CREDENTIALS ── */
+    #credentials { border-top: 1px solid var(--navy-border); }
+    .credentials-inner { max-width: 1200px; margin: 0 auto; }
+    .credentials-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 5rem; margin-top: 1rem; }
+    .cred-group h3 {
+      font-family: 'DM Mono', monospace; font-size: .68rem;
+      letter-spacing: .25em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 2rem; padding-bottom: .8rem; border-bottom: 1px solid var(--navy-border);
+    }
+    .edu-item { padding: 1.6rem 0; border-bottom: 1px solid var(--navy-border); }
+    .edu-item:first-of-type { padding-top: 0; }
+    .edu-degree {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.25rem;
+      font-weight: 400; color: var(--white); line-height: 1.35;
+    }
+    .edu-school { font-size: .9rem; color: var(--white-dim); margin-top: .3rem; }
+    .edu-year {
+      font-family: 'DM Mono', monospace; font-size: .62rem;
+      letter-spacing: .15em; color: var(--gold); margin-top: .4rem;
+    }
+
+    /* Cert grid — large display abbreviations */
+    .cert-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5px; background: var(--navy-border);
+    }
+    .cert-card {
+      background: var(--navy); padding: 1.6rem 1.6rem;
+      transition: background .25s; cursor: default;
+    }
+    .cert-card:hover { background: var(--navy-light); }
+    .cert-abbr {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem; font-weight: 300; color: var(--gold);
+      line-height: 1; margin-bottom: .4rem; letter-spacing: .04em;
+    }
+    .cert-name { font-size: .9rem; color: var(--white); font-weight: 400; line-height: 1.3; margin-bottom: .3rem; }
+    .cert-body { font-size: .76rem; color: var(--white-dim); line-height: 1.5; }
+
+    /* ── THOUGHT LEADERSHIP ── */
+    #publications { background: var(--navy-mid); border-top: 1px solid var(--navy-border); }
+    .pub-inner { max-width: 1200px; margin: 0 auto; }
+    .pub-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5px; background: var(--navy-border); margin-top: 1rem;
+    }
+    .pub-card {
+      background: var(--navy); padding: 2.4rem 2.2rem;
+      text-decoration: none; display: flex; flex-direction: column;
+      gap: 1rem; transition: background .3s; position: relative; overflow: hidden;
+    }
+    .pub-card::after {
+      content: '→'; position: absolute; bottom: 1.8rem; right: 2rem;
+      font-size: 1.3rem; color: var(--gold);
+      opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s;
+    }
+    .pub-card:hover { background: var(--navy-light); }
+    .pub-card:hover::after { opacity: 1; transform: translateX(0); }
+    .pub-outlet { display: flex; align-items: center; gap: .8rem; }
+    .pub-outlet-badge {
+      font-family: 'DM Mono', monospace; font-size: .6rem;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold); padding: .3rem .75rem; border: 1px solid var(--gold-dim);
+    }
+    .pub-year { font-family: 'DM Mono', monospace; font-size: .6rem; letter-spacing: .15em; color: var(--white-dim); }
+    .pub-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.35rem;
+      font-weight: 400; color: var(--white); line-height: 1.4;
+    }
+    .pub-desc { font-size: .92rem; color: var(--white-dim); line-height: 1.75; }
+
+    /* ── COMMUNITY ── */
+    #community { border-top: 1px solid var(--navy-border); }
+    .community-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+    }
+    .community-text h2 em { color: var(--gold); font-style: italic; }
+    .community-text p { font-size: 1.1rem; color: var(--white-dim); line-height: 1.9; margin-top: 1.5rem; }
+    .community-item { padding: 1.8rem 0; border-bottom: 1px solid var(--navy-border); }
+    .community-item:first-child { padding-top: 0; }
+    .community-item h4 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.25rem;
+      font-weight: 400; color: var(--white); margin-bottom: .4rem;
+    }
+    .community-item p { font-size: .92rem; color: var(--white-dim); line-height: 1.75; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--navy-light); border-top: 1px solid var(--navy-border); text-align: center; }
+    .contact-inner { max-width: 620px; margin: 0 auto; }
+    #contact h2 em { color: var(--gold); font-style: italic; }
+    #contact p { font-size: 1.1rem; color: var(--white-dim); margin-bottom: 3rem; line-height: 1.85; }
+    .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 5rem; border-top: 1px solid var(--navy-border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--white-dim); letter-spacing: .08em; }
+    .footer-right { font-family: 'DM Mono', monospace; font-size: .6rem; letter-spacing: .15em; color: var(--white-faint); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-eyebrow  { animation: fadeUp .8s ease both; }
+    h1             { animation: fadeUp .8s .15s ease both; }
+    .hero-tagline  { animation: fadeUp .8s .3s ease both; }
+    .hero-cta      { animation: fadeUp .8s .45s ease both; }
+    .hero-photo-col { animation: fadeUp .8s .35s ease both; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 1024px) {
+      nav { padding: 1.2rem 2.5rem; }
+      section { padding: 6rem 2.5rem; }
+      #hero { grid-template-columns: 1fr; padding: 9rem 2.5rem 5rem; }
+      .hero-line { display: none; }
+      .hero-photo-col { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .expertise-grid { grid-template-columns: 1fr 1fr; }
+      .credentials-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+      .pub-grid { grid-template-columns: 1fr; }
+      .community-inner { grid-template-columns: 1fr; gap: 3rem; }
+      footer { flex-direction: column; gap: .8rem; text-align: center; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: .6rem; }
+      section { padding: 5rem 1.5rem; }
+      .expertise-grid { grid-template-columns: 1fr; }
+      .cert-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">MM</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#publications">Writing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Audit &amp; Governance Leader</p>
+    <h1><span class="name-full">Mukund Manohar</span></h1>
+    <p class="hero-tagline">Architecting the future of internal audit — where governance, technology, and real-time risk intelligence converge.</p>
+    <div class="hero-cta">
+      <a href="https://www.linkedin.com/in/mukundmanohar" target="_blank" class="btn-primary">
+        <svg class="li-icon" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        Connect on LinkedIn
+      </a>
+      <a href="#about" class="btn-secondary">Explore Profile</a>
+    </div>
+  </div>
+
+  <!-- PHOTO COLUMN — uses Mukund_Profile_Pic.jpeg uploaded to GitHub alongside index.html -->
+  <div class="hero-photo-col">
+    <div class="photo-frame">
+      <img src="Mukund_Profile_Pic.jpeg" alt="Mukund Manohar" />
+    </div>
+    <div class="hero-stats-col">
+      <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Years in Audit</div></div>
+      <div class="stat"><div class="stat-num">140+</div><div class="stat-label">Countries</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-label">Certifications</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <p class="section-label">About</p>
+      <h2>Where <span>governance</span> meets innovation</h2>
+    </div>
+    <div class="about-body">
+      <p>I am an audit and governance leader with over two decades of experience across investment management, sovereign wealth, international development, and financial services. Currently serving as <strong>VP Audit (CAE) and ARCC Secretary at Vision Invest</strong> in Riyadh — a Saudi-headquartered infrastructure investment company with ~$95 billion AUM — I lead the transformation of internal audit into a strategic, data-driven assurance function.</p>
+      <p>My conviction is simple: internal audit should accelerate organisations, not impede them. That means moving from retrospective reviews to <strong>real-time, AI-enabled continuous assurance</strong> — integrating machine learning, data analytics, and intelligent automation to sense risk as it emerges rather than after the fact.</p>
+      <p>My career has spanned <strong>140+ countries of assurance oversight</strong>, board-level advisory roles, and complex engagements across sovereign wealth, private equity, real estate, public markets, blockchain, and structured finance. I hold an <strong>MBA from the Robert H. Smith School of Business, University of Maryland</strong>, and am pursuing an Executive Doctorate in Business Administration at <strong>École des Ponts Business School, Paris</strong>. I hold both a <strong>Saudi Premium Residency and Oman Residency</strong>.</p>
+      <p>Oman is home. I grew up there, was schooled there, and it shaped who I am — my values, my work ethic, and my deep appreciation for the region's ambition and potential. Outside the boardroom, I serve as President of the <strong>Indian School Muscat Alumni Association</strong>, championing scholarship access for students from low-income families — because the same rigour I apply to governance, I apply to community.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="expertise-inner">
+    <p class="section-label">Expertise</p>
+    <div class="expertise-grid">
+      <div class="expertise-card"><p class="expertise-num">01</p><h3>AI-Enabled Continuous Auditing</h3><p>Pioneering the integration of AI, machine learning, and agentic automation into audit — shifting functions from periodic reviews to real-time, continuous risk intelligence and controls monitoring.</p></div>
+      <div class="expertise-card"><p class="expertise-num">02</p><h3>Investment Management Governance</h3><p>Deep expertise across sovereign wealth, private equity, public markets, real estate, and external fund managers — designing governance frameworks and board advisory structures for investment environments.</p></div>
+      <div class="expertise-card"><p class="expertise-num">03</p><h3>Board &amp; Committee Advisory</h3><p>Trusted advisor to audit, risk, and compliance committees globally. Experienced in shaping agendas, escalation pathways, assurance reporting, and translating complex risk into clear board-level insight.</p></div>
+      <div class="expertise-card"><p class="expertise-num">04</p><h3>Technology &amp; Cyber Risk</h3><p>Audit oversight of ERP systems, data governance, cybersecurity frameworks, and digital transformation — including PDPL/GDPR compliance, AI governance, and cryptocurrency/blockchain risk.</p></div>
+      <div class="expertise-card"><p class="expertise-num">05</p><h3>Fraud, AML &amp; Regulatory Compliance</h3><p>Certified Fraud Examiner with experience across FCPA, UK Bribery Act, AML frameworks, SOX Section 404, and cross-border regulatory matters including the SEC and UN Board of Auditors.</p></div>
+      <div class="expertise-card"><p class="expertise-num">06</p><h3>Audit Strategy &amp; Transformation</h3><p>Designing multi-year audit strategies, quality assurance programmes, data science capabilities, and professional practices frameworks that elevate internal audit maturity and stakeholder trust.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section id="career">
+  <div class="career-inner">
+    <p class="section-label">Career</p>
+    <h2>A global track record</h2>
+    <div class="timeline">
+
+      <!-- VISION INVEST -->
+      <div class="timeline-item">
+        <p class="timeline-period">2024 — Present</p>
+        <div class="timeline-header">
+          <div class="company-logo-box">
+            <img src="Vision_Invest.png" alt="Vision Invest" />
+          </div>
+          <div>
+            <p class="timeline-role">VP Audit (CAE) &amp; ARCC Secretary</p>
+            <p class="timeline-org">Vision Invest — Riyadh, Kingdom of Saudi Arabia</p>
+          </div>
+        </div>
+        <p class="timeline-desc">Head of Audit for the Group, transforming Internal Audit into a strategic, data-driven assurance partner aligned to growth, governance, and value-creation priorities. Secretary to the Audit, Risk and Compliance Committee (ARCC). Executing a 3-year AI-enabled audit strategy covering the full spectrum of audit areas — financial, operational, technology, cybersecurity, asset management, regulatory compliance, and ESG — across the Group and its global portfolio. Overseeing the corporate audit universe and targeted subsidiary engagements, with a rolling risk-based plan that adapts in real time to emerging threats and strategic shifts.</p>
+      </div>
+
+      <!-- UNICEF -->
+      <div class="timeline-item">
+        <p class="timeline-period">2021 — 2024</p>
+        <div class="timeline-header">
+          <div class="company-logo-box">
+            <img src="UNICEF.png" alt="UNICEF" />
+          </div>
+          <div>
+            <p class="timeline-role">Head of Professional Practices, OIAI</p>
+            <p class="timeline-org">UNICEF (Office of Internal Audit &amp; Investigations) — New York, USA</p>
+          </div>
+        </div>
+        <p class="timeline-desc">Directed professional practices for UNICEF's global audit function spanning 140+ countries. Pioneered a real-time global risk assessment integrating 30+ data sources and built a BI dashboard for dynamic audit planning. Led audit engagements in blockchain/cryptocurrency and structured finance, including work with the World Bank. Streamlined and strengthened the Internal Quality Assurance Programme, successfully steering the function through an External Quality Assessment (EQA). Authored the function's comprehensive annual report to the UN General Assembly, encompassing the assurance opinion, strategic roadmap, audit results, and KPIs.</p>
+      </div>
+
+      <!-- OIA -->
+      <div class="timeline-item">
+        <p class="timeline-period">2016 — 2021</p>
+        <div class="timeline-header">
+          <div class="company-logo-box">
+            <img src="OIA.png" alt="Oman Investment Authority" />
+          </div>
+          <div>
+            <p class="timeline-role">Senior (Gov. Grade) — Head of International Investments Audit</p>
+            <p class="timeline-org">Oman Investment Authority — Muscat, Oman</p>
+          </div>
+        </div>
+        <p class="timeline-desc">Led audit oversight across OIA's international investment portfolio spanning public markets, private equity, real estate, and external fund managers. Designed the Audit Committee Charter, internal audit policies, and a three-year risk-based audit plan. Managed joint audit exercises with sovereign government partners and presented findings to Boards of Directors and Audit Committees of subsidiary entities.</p>
+      </div>
+
+      <!-- OSN -->
+      <div class="timeline-item">
+        <p class="timeline-period">2014 — 2016</p>
+        <div class="timeline-header">
+          <div class="company-logo-box">
+            <img src="OSN.png" alt="OSN" />
+          </div>
+          <div>
+            <p class="timeline-role">Manager — Internal Audit</p>
+            <p class="timeline-org">OSN (Orbit Showtime Network) — Dubai, UAE</p>
+          </div>
+        </div>
+        <p class="timeline-desc">Executed internal audit engagements across the MENA region's leading premium pay-TV network. Led Quality Assurance Review readiness and conducted a comprehensive financial assessment of the organisation's long-range business plan.</p>
+      </div>
+
+      <!-- LEGG MASON -->
+      <div class="timeline-item">
+        <p class="timeline-period">2006 — 2014</p>
+        <div class="timeline-header">
+          <div class="company-logo-box">
+            <img src="Legg_Mason.png" alt="Legg Mason" />
+          </div>
+          <div>
+            <p class="timeline-role">Progressive Roles to Senior Auditor</p>
+            <p class="timeline-org">Legg Mason (now Franklin Templeton) — Baltimore, MD, USA</p>
+          </div>
+        </div>
+        <p class="timeline-desc">Eight years at a global asset manager with $730B+ AUM. Tested 400+ key financial, operational, and IT controls globally. Supported SEC investigations related to mutual fund settlement disgorgement, executed SOX 404 compliance, and served as Compliance Officer for an investment advisory subsidiary.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="credentials-inner">
+    <p class="section-label">Credentials</p>
+    <h2>Education &amp; certifications</h2>
+    <div class="credentials-grid">
+
+      <div class="cred-group">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <p class="edu-degree">Executive Doctorate in Business Administration (DBA)</p>
+          <p class="edu-school">École des Ponts Business School (ParisTech), Paris, France</p>
+          <p class="edu-year">In Progress — Expected 2027</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-degree">Executive Education — Generative AI &amp; Agentic AI with Business Applications</p>
+          <p class="edu-school">Indian Institute of Management Bangalore (IIM Bangalore)</p>
+          <p class="edu-year">2026</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-degree">Master in Artificial Intelligence for Business</p>
+          <p class="edu-school">Escuela de Negocios Europea de Barcelona / Universidad Isabel I, Spain</p>
+          <p class="edu-year">2025</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-degree">Master of Business Administration (MBA)</p>
+          <p class="edu-school">Robert H. Smith School of Business, University of Maryland, USA</p>
+          <p class="edu-year">2011</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-degree">Certificate of Research in Business Administration</p>
+          <p class="edu-school">International University of Monaco — Completion of Doctoral Research Programme</p>
+          <p class="edu-year">2022</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-degree">Bachelor of Science — Financial Economics</p>
+          <p class="edu-school">University of Maryland Baltimore County, USA</p>
+          <p class="edu-year">2006</p>
+        </div>
+      </div>
+
+      <div class="cred-group">
+        <h3>Professional Certifications</h3>
+        <div class="cert-grid">
+          <div class="cert-card"><div class="cert-abbr">CIA</div><div class="cert-name">Certified Internal Auditor</div><div class="cert-body">Institute of Internal Auditors, 2017</div></div>
+          <div class="cert-card"><div class="cert-abbr">CISA</div><div class="cert-name">Certified Information Systems Auditor</div><div class="cert-body">ISACA, 2016</div></div>
+          <div class="cert-card"><div class="cert-abbr">CFE</div><div class="cert-name">Certified Fraud Examiner</div><div class="cert-body">ACFE, 2011</div></div>
+          <div class="cert-card"><div class="cert-abbr">CICA</div><div class="cert-name">Certified Internal Controls Auditor</div><div class="cert-body">Institute for Internal Controls, 2024</div></div>
+          <div class="cert-card"><div class="cert-abbr">CIDA</div><div class="cert-name">Certified Investments &amp; Derivatives Auditor</div><div class="cert-body">ITCI, 2011</div></div>
+          <div class="cert-card"><div class="cert-abbr">CPES</div><div class="cert-name">Certified Private Equity Specialist</div><div class="cert-body">IABFM, 2017</div></div>
+          <div class="cert-card"><div class="cert-abbr">CCA</div><div class="cert-name">Certified Cryptocurrency Auditor</div><div class="cert-body">Blockchain Council, 2023</div></div>
+          <div class="cert-card"><div class="cert-abbr">AFA</div><div class="cert-name">Associate Member</div><div class="cert-body">Institute of Financial Accountants (UK), 2020</div></div>
+          <div class="cert-card"><div class="cert-abbr">MIPA</div><div class="cert-name">Member</div><div class="cert-body">Institute of Public Accountants (Australia), 2020</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- THOUGHT LEADERSHIP -->
+<section id="publications">
+  <div class="pub-inner">
+    <p class="section-label">Thought Leadership</p>
+    <h2>Published work &amp; commentary</h2>
+    <div class="pub-grid">
+
+      <a class="pub-card" href="https://www.omanobserver.om/article/1186524/opinion/omans-2026-ppp-pipeline-stable-revenue-risk-sharing-and-growth-opportunities-for-pvt-investors" target="_blank" rel="noopener">
+        <div class="pub-outlet"><span class="pub-outlet-badge">Oman Observer</span><span class="pub-year">2026</span></div>
+        <p class="pub-title">Oman's 2026 PPP Pipeline: Stable Revenue, Risk-Sharing and Growth Opportunities for Private Investors</p>
+        <p class="pub-desc">Analysis of Oman's public-private partnership pipeline and the governance and risk-sharing considerations for private sector investors.</p>
+      </a>
+
+      <a class="pub-card" href="https://www.omanobserver.om/article/1136818/opinion/business/leading-the-way-omans-dedication-to-healthcare-investments-and-economic-growth" target="_blank" rel="noopener">
+        <div class="pub-outlet"><span class="pub-outlet-badge">Oman Observer</span><span class="pub-year">2023</span></div>
+        <p class="pub-title">Leading the Way: Oman's Dedication to Healthcare Investments and Economic Growth</p>
+        <p class="pub-desc">How investment in healthcare infrastructure drives productivity, employment, and broad-based economic growth in Oman.</p>
+      </a>
+
+      <a class="pub-card" href="https://www.omanobserver.om/article/1135167/opinion/oman/unlocking-the-past-a-gateway-to-sustainable-economic-growth" target="_blank" rel="noopener">
+        <div class="pub-outlet"><span class="pub-outlet-badge">Oman Observer</span><span class="pub-year">2023</span></div>
+        <p class="pub-title">Unlocking the Past: A Gateway to Sustainable Economic Growth</p>
+        <p class="pub-desc">How Oman can leverage its five UNESCO World Heritage Sites to build a sustainable tourism industry aligned with Vision 2040.</p>
+      </a>
+
+      <a class="pub-card" href="https://www.linkedin.com/pulse/unmasking-secrets-internal-audit-highlights-from-our-fabulous-mukund" target="_blank" rel="noopener">
+        <div class="pub-outlet"><span class="pub-outlet-badge">LinkedIn</span><span class="pub-year">2023</span></div>
+        <p class="pub-title">Unmasking the Secrets of Internal Audit: Highlights from Internal Audit Awareness Month</p>
+        <p class="pub-desc">Practical lessons for internal auditors on curiosity, technology adoption, and delivering value in modern organisations.</p>
+      </a>
+
+      <a class="pub-card" href="https://www.thearabianstories.com/2019/04/10/making-tomorrows-history-today-the-importance-of-alumni/" target="_blank" rel="noopener">
+        <div class="pub-outlet"><span class="pub-outlet-badge">The Arabian Stories</span><span class="pub-year">2019</span></div>
+        <p class="pub-title">Making Tomorrow's History Today: The Importance of Alumni</p>
+        <p class="pub-desc">On the lifelong dividends of alumni engagement — mentorship, scholarships, networking, and communities that outlast graduation.</p>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="community-inner">
+    <div class="community-text">
+      <p class="section-label">Community</p>
+      <h2>Giving back, <em>deliberately</em></h2>
+      <p>Beyond the boardroom, I believe professionals in governance have a responsibility to contribute — to the next generation, to the profession, and to the communities that shaped them. Oman gave me my foundation; giving back to it is not optional.</p>
+    </div>
+    <div class="community-items">
+      <div class="community-item">
+        <h4>President — Indian School Muscat Alumni Association (ISMA)</h4>
+        <p>Leading the alumni network of one of Oman's largest schools, raising scholarship funds for students from low-income families and creating pathways for the next generation of talent.</p>
+      </div>
+      <div class="community-item">
+        <h4>Volunteer — Audit &amp; Governance Advisory</h4>
+        <p>Providing pro bono guidance to non-profit organisations on internal controls, governance frameworks, and risk management practices.</p>
+      </div>
+      <div class="community-item">
+        <h4>Children's Development Advocacy</h4>
+        <p>Passionate about initiatives that invest in children's education, welfare, and opportunities — drawing on experience from UNICEF and ongoing community leadership.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-label" style="justify-content:center;">Contact</p>
+    <h2>Let's <em>connect</em></h2>
+    <p>Whether you're exploring board advisory, audit leadership, governance consulting, or simply want to exchange ideas on the future of assurance — I'd be glad to hear from you.</p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/mukundmanohar" target="_blank" class="btn-primary">
+        <svg class="li-icon" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="mailto:mukundh@gmail.com" class="btn-secondary">Email Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-name">Mukund Manohar — mukundmanohar.com</p>
+  <p class="footer-right">CIA · CISA · CFE · CICA · CIDA · CPES · CCA · AFA · MIPA</p>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.timeline-item');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 120);
+    });
+  }, { threshold: 0.1 });
+  items.forEach(el => obs.observe(el));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
